@@ -3,6 +3,79 @@ CurrencyConverter.js*/
 /* ============
 SECTOPN 1
 ==========*/
+#converterSec1{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 10px 0px;
+    gap: 5px;
+    background-color: #4da6ff;
+}
+#conversionPanal{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#tab-content{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    padding: 0px;
+    margin: 0px;
+}
+#homePageTab-tabpane-home{
+    border: none;
+    margin: 0px;
+    padding: 0px;
+    border-radius: 2px;
+    color: #000;
+    font-family: "Roboto Mono", monospace;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+div.tab-content,
+.nav-link.active{
+        width: 100%;
+    margin: 0px;
+    padding: 0px;
+    background-color: gray;
+    display: flex;
+    justify-content: center;
+}
+#tab-content-tabpane-converter{
+     border: none;
+    margin: 0px;
+    padding: 0px;
+    border-radius: 2px;
+    color: #000;
+    font-family: "Roboto Mono", monospace;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+.nav-tabs .nav-link{
+    width: 200px;
+    height: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    font-size: 16px;
+    font-family: "Roboto Mono", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+.tab-content>.active {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
 #currency-converter-sec1{
     width: 100%;
     display: flex;

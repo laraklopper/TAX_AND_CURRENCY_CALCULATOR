@@ -5,6 +5,8 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Stack from 'react-bootstrap/Stack';
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import CurrencyConvertForm from '../components/CurrencyConvertForm';
@@ -20,6 +22,7 @@ const API_BASE_URL = 'http://localhost:3001';
 
 export default function CurrencyConverter({currentUser, logout, error, setError, loggedIn}) {
    // ================STATE VARIABLES===================
+   const [key, setKey] = useState('converter')
    const [conversions, setConversions] = useState([])//State to store saved conversions
    /* How many saved conversions the user has in total. GET /api/history only
    returns the newest 100, so this is what tells the calculations list it is
@@ -29,8 +32,6 @@ export default function CurrencyConverter({currentUser, logout, error, setError,
     const [result, setResult] = useState(null);// Stores the conversion returned by the API
     const [loading, setLoading] = useState(false);// Indicates whether an API request is currently running
     // const [error, setError] = useState('');// Stores any error messages shown to the user
-    const [showCurrencies, setShowCurrencies] = useState(false)
-    const [showCurrCalculations, setShowCurrCalculations] = useState(false)
     /* Currencies the converter can work with. Starts as the local fallback and
     is replaced by whatever GET /api/currencies reports Frankfurter supports. */
     const [currencyOptions, setCurrencyOptions] = useState(FALLBACK_CURRENCIES)
@@ -70,15 +71,6 @@ export default function CurrencyConverter({currentUser, logout, error, setError,
       return () => { ignore = true }
     },[])
 
-    const toggleCurrencyList = useCallback(() =>{
-      setShowCurrencies((prev) => !prev)
-      setShowCurrCalculations(false)
-    },[])
-
-    const toggleCalculationsList = useCallback(() => {
-      setShowCurrCalculations(prev => !prev)
-      setShowCurrencies(false)
-    },[])
 
     //========REQUESTS/CALLBACK=======
     // -------GET--------------------
@@ -252,11 +244,18 @@ export default function CurrencyConverter({currentUser, logout, error, setError,
           </div>
         </Col>
       </Row>
-      {/* ===============
-      SECTION 1: CURRENCY CONVERTER FORM
-      ============ */}
-      <section id='currency-converter-sec1'>
-        <Row id='currency-converter-row'>
+      {/* SECTION */}
+      <section id='converterSec1'>
+        <div id='conversionPanal'>
+          <Tabs
+      id="tab-content"
+      activeKey={key}
+      onSelect={(k) => setKey(k)}
+      className="mb-3"
+    >
+      <Tab eventKey="converter" title="CURRENCY CONVERTER">
+        <div>
+            <Row id='currency-converter-row'>
         <Col id='currency-convert-col1'/>
         <Col xs={6} id='currency-convert-col'>
           <div id='currency-converter-panal'>
@@ -279,42 +278,24 @@ submitConvert={submitConvert}
         </Col>
         <Col id='currency-convert-col2'/>
       </Row>
-      </section>
-      {/* ================
-      SECTION 2: CURRENCIES LIST + CONVERSION CALCULATIONS LIST
-      =============== */}
-      <section id='currency-converter-sec2'>
-            <Row id='toggle-currencies-row'>
-        <Col id='toggle-currencies-col1'/>
-        <Col xs={5} id='toggle-currencies-col'>
-        <Stack gap={3} id='toggle-currencies-stack'>
-      <div className="p-2" id='curreny-block1'>
-          <Button
-          onClick={toggleCalculationsList}
-          variant='light'
-          id='toggleCurrCalc-listBtn'
-          type='button'
-          // ARIA ATTRIBUTES:
-          >
-            {showCurrCalculations ? 'Hide Calculations': 'Show Currency Calculations'}
-          </Button>
-      </div>
-      <div className="p-2" id='curreny-block2'>
-          <Button 
-              variant='light' 
-              id='toggle-currencies-listbtn' 
-              type='button'
-              onClick={toggleCurrencyList}
-              >
-              {showCurrencies ? 'Hide currencies list':'Show available currencies'}
-            </Button>
-      </div>
-    </Stack>
+        </div>
+      </Tab>
+      <Tab eventKey="currencies" title="CURRENCIES">
+               <div id='currencies-display-panal'>
+<Row id='currencies-list-row'>
+        <Col md={12} id='currencies-list-col'>
+          <div id='currency-list-display'>
+            {/* CURRENCY LIST COMPONENT */}
+            <CurrencyList currencyOptions={currencyOptions} />
+          </div>
+          
         </Col>
-        <Col id='toggle-currencies-col2'/>
+        
       </Row>
-      {showCurrCalculations && (
-        <div id='currency-calculations-panal'>
+        </div>
+      </Tab>
+      <Tab eventKey="calculations" title="CALCULATIONS" >
+         <div id='currency-calculations-panal'>
           <Row id='currency-calculations-row'>
             <Col id='currency-calculations-col'>
               <div id='currency-calculations-display'>
@@ -332,25 +313,15 @@ submitConvert={submitConvert}
             </Col>
           </Row>
         </div>
-      )}
-      {showCurrencies && (
-        <div id='currencies-display-panal'>
-<Row id='currencies-list-row'>
-      
-        <Col md={12} id='currencies-list-col'>
-          <div id='currency-list-display'>
-            {/* CURRENCY LIST COMPONENT */}
-            <CurrencyList currencyOptions={currencyOptions} />
-          </div>
-          
-        </Col>
-        
-      </Row>
+      </Tab>
+    </Tabs>
+
         </div>
-      )}
-      
 
       </section>
+      {/* ===============
+      DISCLAIMER SECTION 
+      ============ */}
       <section id='disclaimerSection'>
           <Row id='disclaimerRow'>
             <Col id='disclaimerCol'>
