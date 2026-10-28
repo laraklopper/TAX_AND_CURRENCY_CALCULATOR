@@ -3,8 +3,6 @@ import '../css/pagesCss/PageSetup.css'
 import '../css/pagesCss/CurrencyConvert.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
-import Stack from 'react-bootstrap/Stack';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Header from '../components/Header'
